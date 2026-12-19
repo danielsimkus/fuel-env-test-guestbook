@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Guestbook</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    li { border-bottom: 1px solid #ddd; padding: .5rem 0; list-style: none; }
+    form { display: grid; gap: .5rem; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>Guestbook</h1>
+  <p id="count">{{ entries|length }} entries in the database.</p>
+  <form method="post">
+    <input name="name" placeholder="Your name" required>
+    <textarea name="message" placeholder="Say hello" required></textarea>
+    <button type="submit">Sign the guestbook</button>
+  </form>
+  <ul>
+    {% for entry in entries %}
+      <li><strong>{{ entry.name }}</strong>: {{ entry.message }} <small>{{ entry.created_at }}</small></li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
